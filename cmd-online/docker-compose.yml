@@ -13,6 +13,8 @@ services:
         condition: service_healthy
 
   db:
+    ports:
+      - "127.0.0.1:33068:3306"
     build:
       context: .
       dockerfile: docker/mysql/Dockerfile
@@ -20,6 +22,7 @@ services:
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+03:00
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_BITRIX_USER: ${MYSQL_BITRIX_USER}
