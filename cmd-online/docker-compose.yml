@@ -8,9 +8,12 @@ services:
     volumes:
       - ./:/var/www/html
       - ./docker/php/xdebug.ini:/usr/local/etc/php/conf.d/zz-xdebug.ini:ro
+      - ./docker/php/php.ini:/usr/local/etc/php/conf.d/99-local.ini:ro
     depends_on:
       db:
         condition: service_healthy
+    environment:
+        PHP_IDE_CONFIG: "serverName=cmd-online.loc"
 
   db:
     ports:
