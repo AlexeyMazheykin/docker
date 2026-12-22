@@ -9,6 +9,7 @@ services:
       - ./:/var/www/html
       - ./docker/php/xdebug.ini:/usr/local/etc/php/conf.d/zz-xdebug.ini:ro
       - ./docker/php/php.ini:/usr/local/etc/php/conf.d/99-local.ini:ro
+      - ./docker/.docker_bash_history:/root/.bash_history
     depends_on:
       db:
         condition: service_healthy
